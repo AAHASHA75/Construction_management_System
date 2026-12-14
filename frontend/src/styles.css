@@ -1,0 +1,111 @@
+@import "tailwindcss";
+:root { --bg:#f3f6fa; --card:#fff; --ink:#10233f; --line:#d5deea; --blue:#1457a8; color-scheme:light }
+:root[data-theme=dark] { --bg:#0d1626; --card:#16233a; --ink:#e8eef8; --line:#2c3d5c; --blue:#3d8be0; color-scheme:dark }
+body { background:var(--bg); color:var(--ink); font-family:Inter,'Noto Sans Tamil',system-ui,sans-serif }
+header { @apply flex flex-wrap items-center gap-2 p-3 text-white; background:#10233f }
+header button, header select { background:transparent; color:#fff }
+header option { color:#000 }
+nav button[aria-current=page] { background:#0e7490 }
+main { @apply max-w-5xl mx-auto p-4 grid gap-4 }
+h2 { @apply text-xl font-bold }
+.card { @apply rounded-lg p-4 grid gap-2; background:var(--card); border:1px solid var(--line) }
+.grid3 { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)) }
+input, main select { @apply rounded p-2 w-full; background:var(--card); border:1px solid var(--line) }
+button { @apply rounded px-3 py-2 cursor-pointer; border:1px solid var(--line) }
+.primary { background:var(--blue); color:#fff }
+progress { @apply w-full; accent-color:#0e7490 }
+.scroll { @apply overflow-x-auto }
+td, th { @apply p-2 text-left whitespace-nowrap; border-bottom:1px solid var(--line) }
+.full { background:#166534 } .half { background:#b45309 } .extra { background:#1d4ed8 } .absent { background:#b91c1c }
+.day { @apply rounded p-1 min-h-14 text-xs; border:1px solid var(--line) }
+.full,.half,.extra,.absent { color:#fff }
+.blueprint { background-image:linear-gradient(#1457a81a 1px,transparent 1px),linear-gradient(90deg,#1457a81a 1px,transparent 1px); background-size:24px 24px; min-height:100vh }
+@media print { header, .noprint { display:none!important } }
+
+/* ---------- Login page (see Login.jsx) ---------- */
+@theme {
+  --color-brand: #0f294a;   /* navy header */
+  --color-ocean: #006398;   /* buttons, links */
+}
+.login-page { background: #f4f6f9; color: #0f172a; font-family: 'Radio Canada Big', Inter, 'Noto Sans Tamil', system-ui, sans-serif }
+.login-heading { font-family: 'Red Hat Display', 'Radio Canada Big', system-ui, sans-serif }
+.field { display:flex; align-items:center; border:1px solid #cbd5e1; border-radius:8px; background:#fff; overflow:hidden }
+.field:focus-within { border-color:#006398; box-shadow:0 0 0 2px #00639833 }
+.field-error { border-color:#ba1a1a }
+.field-prefix { display:inline-flex; align-self:stretch; align-items:center; gap:6px; padding:0 14px; background:#f8fafc; border-right:1px solid #cbd5e1; font-size:14px; font-weight:500 }
+.bare-input { flex:1; width:auto; min-width:0; border:0; border-radius:0; background:transparent; color:#0f172a; font-size:14px; outline:none }
+.bare-input:focus { outline:none; box-shadow:none }
+.bare-btn { border:0; background:transparent; padding:0; border-radius:0 }
+.field .bare-btn { padding:10px 14px }
+.check-box { width:16px; height:16px; padding:0; accent-color:#006398 }
+.signin-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 16px; border:0; border-radius:8px;
+  background:#006398; color:#fff; font-size:14px; font-weight:500; box-shadow:0 1px 2px #0002 }
+.signin-btn:hover { opacity:.9 }
+.signin-btn:disabled { opacity:.6; cursor:not-allowed }
+
+/* ---------- App shell, buttons, inputs, tables (Projects screens) ---------- */
+.app { background:#f4f6f9; color:#0f172a; min-height:100vh; font-family:'Radio Canada Big',Inter,'Noto Sans Tamil',system-ui,sans-serif }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:14px; font-weight:500; cursor:pointer }
+.btn:hover { background:#f1f5f9 }
+.btn:disabled { opacity:.6; cursor:not-allowed }
+.btn-primary { background:#006398; border-color:#006398; color:#fff }
+.btn-navy { background:#0f294a; border-color:#0f294a; color:#fff }
+.btn-success { background:#15803d; border-color:#15803d; color:#fff }
+.btn-danger { background:#ba1a1a; border-color:#ba1a1a; color:#fff }
+.btn-primary:hover, .btn-navy:hover, .btn-success:hover, .btn-danger:hover { opacity:.9 }
+.btn-primary:hover { background:#006398 } .btn-navy:hover { background:#0f294a } .btn-success:hover { background:#15803d } .btn-danger:hover { background:#ba1a1a }
+.btn-sm { padding:6px 12px; font-size:12px }
+.btn-icon { padding:8px }
+.btn-ghost { border-color:transparent; background:transparent }
+.btn-ghost:hover { background:#f1f5f9 }
+.inp { width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:#0f172a; font-size:14px }
+.inp:focus { outline:none; border-color:#006398; box-shadow:0 0 0 2px #00639833 }
+.inp-error { border-color:#ba1a1a }
+.inp-money { padding-left:32px }
+.inp-search { padding-left:36px }
+.inp-auto { width:auto }
+.panel { background:#fff; border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 1px 2px #0000000d }
+.proj-card { padding:20px; cursor:pointer }
+.proj-card:hover { border-color:#006398; box-shadow:0 4px 12px #0000001a }
+.tab { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:#475569; font-size:14px; font-weight:500 }
+.tab[aria-selected=true] { border-bottom-color:#0f294a; color:#0f294a }
+.tbl { width:100%; border-collapse:collapse; text-align:left }
+.tbl th { padding:12px 16px; font-size:12px; text-transform:uppercase; color:#475569; background:#f8fafc; border-bottom:1px solid #cbd5e1 }
+.tbl td { padding:14px 16px; border-bottom:1px solid #e2e8f0; font-size:14px }
+.row-click { cursor:pointer } .row-click:hover { background:#f8fafc }
+.side-link { display:flex; align-items:center; gap:12px; width:100%; padding:10px 14px; border:0; border-radius:8px; background:transparent; color:#ebf1ff; font-size:14px; font-weight:500; text-align:left }
+.side-link:hover { background:#ffffff1a }
+.side-link[aria-current=page] { background:#006398; color:#fff }
+.type-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; cursor:pointer; background:#fff }
+.type-chip-on { border-color:#006398; background:#e7f2ff }
+@media print { aside { display:none!important } }
+
+:root { --blue:#006398 }
+header { background:#0F294A }
+.stats { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)) }
+.overlay { position:fixed; inset:0; z-index:20; display:flex; padding:16px; overflow:auto; background:#0f172a99 }
+.overlay > form { margin:auto; width:100%; max-width:32rem }
+@media (min-width:900px) {
+  header:has(nav) { position:fixed; inset:0 auto 0 0; width:220px; flex-direction:column; flex-wrap:nowrap; align-items:stretch }
+  header:has(nav) b { margin:0 }
+  header:has(nav) nav { display:grid; gap:4px }
+  header:has(nav) ~ main { margin-left:220px; max-width:none }
+
+  /* ---------- Employee screens ---------- */
+.switch { position:relative; display:inline-block; width:44px; height:24px; flex-shrink:0 }
+.switch input { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer; z-index:1 }
+.switch span { position:absolute; inset:0; border-radius:9999px; background:#cbd5e1; transition:background .12s }
+.switch span::after { content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .12s }
+.switch input:checked + span { background:#15803d }
+.switch-blue input:checked + span { background:#006398 }
+.switch input:checked + span::after { transform:translateX(20px) }
+.cal-day { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; min-height:68px; padding:6px 8px; border-width:1px; border-style:solid; border-radius:8px; text-align:left }
+.cal-day[aria-pressed=true] { outline:2px solid #0f294a; outline-offset:1px }
+.cal-none { background:#f1f5f9; color:#475569; border-color:#cbd5e1 }
+.cal-full { background:#dcfce7; color:#14532d; border-color:#86efac }
+.cal-half { background:#fef3c7; color:#78350f; border-color:#fcd34d }
+.cal-extra { background:#e7f2ff; color:#003351; border-color:#7dd3fc }
+.cal-absent { background:#ffdad6; color:#93000a; border-color:#fca5a5 }
+.btn-warning { background:#b45309; border-color:#b45309; color:#fff }
+.btn-warning:hover { background:#b45309; opacity:.9 }
+}
